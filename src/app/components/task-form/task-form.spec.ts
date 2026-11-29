@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TaskForm } from './task-form';
 
-fdescribe('TaskForm', () => {
+describe('TaskForm', () => {
     let fixture: ComponentFixture<TaskForm>;
     let component: TaskForm;
 
