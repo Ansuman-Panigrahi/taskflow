@@ -1,7 +1,14 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { Store } from '@ngrx/store';
 import { TaskFilter, TaskPriority } from '../../models/task.model';
-import { TaskService } from '../../services/task.service';
-import { filterTasks, getTaskCounts } from '../../utils/task.utils';
+import { TasksActions } from '../../store/tasks/task.action';
+import {
+  selectFilteredTasks,
+  selectTaskCounts,
+  selectTaskFilter,
+  selectTasksError,
+  selectTasksLoading,
+} from '../../store/tasks/task.selectors';
 import { TaskForm } from '../task-form/task-form';
 import { TaskItem } from '../task-item/task-item';
 
@@ -11,22 +18,33 @@ import { TaskItem } from '../task-item/task-item';
   templateUrl: './task-list.html',
   styleUrl: './task-list.css',
 })
-export class TaskList {
-  readonly taskService = inject(TaskService);
+export class TaskList implements OnInit {
+  private readonly store = inject(Store);
   readonly filters: TaskFilter[] = ['all', 'active', 'completed'];
-  readonly filter = signal<TaskFilter>('all');
 
-  readonly filteredTasks = computed(() =>
-    filterTasks(this.taskService.tasks(), this.filter())
-  );
+  readonly filter = this.store.selectSignal(selectTaskFilter);
+  readonly filteredTasks = this.store.selectSignal(selectFilteredTasks);
+  readonly counts = this.store.selectSignal(selectTaskCounts);
+  readonly loading = this.store.selectSignal(selectTasksLoading);
+  readonly error = this.store.selectSignal(selectTasksError);
 
-  readonly counts = computed(() => getTaskCounts(this.taskService.tasks()));
-
-  onAddTask(event: { title: string; priority: TaskPriority }): void {
-    this.taskService.addTask(event.title, event.priority);
+  ngOnInit(): void {
+    this.store.dispatch(TasksActions.loadTasks());
   }
 
-  onUpdateTask(event: { id: string; title: string; priority: TaskPriority }): void {
-    this.taskService.updateTask(event.id, event.title, event.priority);
+  onFilterChange(filter: TaskFilter): void {
+    this.store.dispatch(TasksActions.setFilter({ filter }));
+  }
+
+  onAddTask(event: { title: string; priority: TaskPriority }): void {
+    this.store.dispatch(TasksActions.addTask({ title: event.title, priority: event.priority }));
+  }
+
+  onToggleTask(id: string): void {
+    this.store.dispatch(TasksActions.toggleTask({ id }));
+  }
+
+  onDeleteTask(id: string): void {
+    this.store.dispatch(TasksActions.deleteTask({ id }));
   }
 }
