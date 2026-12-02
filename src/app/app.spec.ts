@@ -1,10 +1,18 @@
 import { TestBed } from '@angular/core/testing';
+import { provideMockStore } from '@ngrx/store/testing';
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [
+        provideMockStore({
+          initialState: {
+            tasks: { ids: [], entities: {}, loading: false, error: null },
+          },
+        }),
+      ],
     }).compileComponents();
   });
 

@@ -9,7 +9,7 @@ describe('Task Selectors', () => {
 
   it('returns all tasks when filter is all', () => {
     const result = selectFilteredTasks.projector(tasks, 'all');
-    expect(result).toHaveLength(2);
+    expect(result.length).toBe(2);
   });
 
   it('filters active tasks', () => {
