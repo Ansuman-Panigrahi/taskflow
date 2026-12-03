@@ -21,7 +21,7 @@ describe('tasksFeature reducer', () => {
   it('populates entities on loadTasksSuccess', () => {
     const state = tasksFeature.reducer(
       initialTasksState,
-      TasksActions.loadTasksSuccess({ tasks: [mockTask] })
+      TasksActions.loadTasksSuccess({ tasks: [mockTask] }),
     );
     expect(state.loading).toBe(false);
     expect(state.ids).toEqual(['1']);
@@ -31,7 +31,7 @@ describe('tasksFeature reducer', () => {
   it('adds a task on addTaskSuccess', () => {
     const state = tasksFeature.reducer(
       initialTasksState,
-      TasksActions.addTaskSuccess({ task: mockTask })
+      TasksActions.addTaskSuccess({ task: mockTask }),
     );
     expect(state.ids).toEqual(['1']);
     expect(state.entities['1']).toEqual(mockTask);
@@ -40,7 +40,7 @@ describe('tasksFeature reducer', () => {
   it('updates a task on toggleTaskSuccess', () => {
     const loaded = tasksFeature.reducer(
       initialTasksState,
-      TasksActions.loadTasksSuccess({ tasks: [mockTask] })
+      TasksActions.loadTasksSuccess({ tasks: [mockTask] }),
     );
     const updated = { ...mockTask, completed: true };
     const state = tasksFeature.reducer(loaded, TasksActions.toggleTaskSuccess({ task: updated }));
@@ -50,7 +50,7 @@ describe('tasksFeature reducer', () => {
   it('removes a task on deleteTaskSuccess', () => {
     const loaded = tasksFeature.reducer(
       initialTasksState,
-      TasksActions.loadTasksSuccess({ tasks: [mockTask] })
+      TasksActions.loadTasksSuccess({ tasks: [mockTask] }),
     );
     const state = tasksFeature.reducer(loaded, TasksActions.deleteTaskSuccess({ id: '1' }));
     expect(state.ids).toEqual([]);
@@ -59,7 +59,7 @@ describe('tasksFeature reducer', () => {
   it('updates filter on setFilter', () => {
     const state = tasksFeature.reducer(
       initialTasksState,
-      TasksActions.setFilter({ filter: 'completed' })
+      TasksActions.setFilter({ filter: 'completed' }),
     );
     expect(state.filter).toBe('completed');
   });

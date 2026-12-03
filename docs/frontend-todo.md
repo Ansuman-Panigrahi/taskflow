@@ -1,7 +1,8 @@
 1. Git & GitHub
-High priority
+   High priority
 
 Learn only:
+
 - Merge vs rebase
 - Cherry-pick
 - Revert vs reset
@@ -11,10 +12,10 @@ Learn only:
 - Squash merge
 - Branch protection
 - Conventional commits
-Skip Git Flow theory, bisect, advanced Git internals and rarely used commands.
+  Skip Git Flow theory, bisect, advanced Git internals and rarely used commands.
 
 2. Angular Unit Testing
-High priority
+   High priority
 
 - Jasmine and your Angular test runner
 - TestBed
@@ -23,10 +24,10 @@ High priority
 - HTTP testing
 - Testing asynchronous code
 - Code coverage
-Don't spend weeks chasing 100% coverage.
+  Don't spend weeks chasing 100% coverage.
 
 3. NgRx
-High priority
+   High priority
 
 - Store, Actions, Reducers
 - Selectors and Effects
@@ -37,7 +38,7 @@ High priority
 - SignalStore
 
 4. Docker
-High priority
+   High priority
 
 - Images vs containers
 - Dockerfile
@@ -47,7 +48,7 @@ High priority
 - Build, run, tag and publish images
 
 5. GitHub Actions & CI/CD
-High priority
+   High priority
 
 - Workflow, jobs, steps and runners
 - YAML configuration
@@ -58,7 +59,7 @@ High priority
 - Basic deployment and rollback
 
 6. Code Quality & Security
-Learn basics
+   Learn basics
 
 - ESLint and Prettier
 - SonarQube and quality gates

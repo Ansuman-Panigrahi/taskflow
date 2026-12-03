@@ -58,8 +58,8 @@ export class TaskService {
   toggleTask(id: string): void {
     this.updateTasks(
       this._tasks().map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task
-      )
+        task.id === id ? { ...task, completed: !task.completed } : task,
+      ),
     );
   }
 
@@ -73,8 +73,8 @@ export class TaskService {
     this._error.set(null);
     this.updateTasks(
       this._tasks().map((task) =>
-        task.id === id ? { ...task, title: title.trim(), priority } : task
-      )
+        task.id === id ? { ...task, title: title.trim(), priority } : task,
+      ),
     );
     return true;
   }

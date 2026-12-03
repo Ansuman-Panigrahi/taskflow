@@ -1,17 +1,8 @@
 <li class="task-item" [class.completed]="task().completed">
   @if (isEditing()) {
     <div class="edit-row">
-      <input
-        type="text"
-        [(ngModel)]="editTitle"
-        aria-label="Edit task title"
-        class="edit-input"
-      />
-      <select
-        [(ngModel)]="editPriority"
-        aria-label="Edit task priority"
-        class="edit-select"
-      >
+      <input type="text" [(ngModel)]="editTitle" aria-label="Edit task title" class="edit-input" />
+      <select [(ngModel)]="editPriority" aria-label="Edit task priority" class="edit-select">
         <option value="low">Low</option>
         <option value="medium">Medium</option>
         <option value="high">High</option>
@@ -24,11 +15,7 @@
     }
   } @else {
     <label class="task-label">
-      <input
-        type="checkbox"
-        [checked]="task().completed"
-        (change)="toggle.emit(task().id)"
-      />
+      <input type="checkbox" [checked]="task().completed" (change)="toggle.emit(task().id)" />
       <span class="task-title">{{ task().title }}</span>
     </label>
     <div class="task-actions">
@@ -36,9 +23,7 @@
         {{ task().priority }}
       </span>
       <button type="button" class="btn edit-btn" (click)="startEdit()">Edit</button>
-      <button type="button" class="btn delete-btn" (click)="delete.emit(task().id)">
-        Delete
-      </button>
+      <button type="button" class="btn delete-btn" (click)="delete.emit(task().id)">Delete</button>
     </div>
   }
 </li>
