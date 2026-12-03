@@ -69,5 +69,5 @@ jobs:
           context: ./frontend
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/taskflow-frontend:latest
-            ghcr.io/${{ github.repository_owner }}/taskflow-frontend:${{ github.sha }}
+            ghcr.io/ansuman-panigrahi/taskflow-frontend:latest
+            ghcr.io/ansuman-panigrahi/taskflow-frontend:${{ github.sha }}
