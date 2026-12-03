@@ -11,7 +11,7 @@ import { validateTaskTitle } from '../../utils/task.utils';
 })
 export class TaskItem {
   readonly task = input.required<Task>();
-  readonly toggle = output<string>();
+  readonly taskToggle = output<string>();
   readonly delete = output<string>();
   readonly update = output<{ id: string; title: string; priority: TaskPriority }>();
 

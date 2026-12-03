@@ -36,7 +36,7 @@
       @for (task of filteredTasks(); track task.id) {
         <app-task-item
           [task]="task"
-          (toggle)="onToggleTask($event)"
+          (taskToggle)="onToggleTask($event)"
           (delete)="onDeleteTask($event)"
         />
       }

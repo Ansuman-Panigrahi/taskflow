@@ -15,7 +15,7 @@
     }
   } @else {
     <label class="task-label">
-      <input type="checkbox" [checked]="task().completed" (change)="toggle.emit(task().id)" />
+      <input type="checkbox" [checked]="task().completed" (change)="taskToggle.emit(task().id)" />
       <span class="task-title">{{ task().title }}</span>
     </label>
     <div class="task-actions">
