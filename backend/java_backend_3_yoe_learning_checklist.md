@@ -43,28 +43,28 @@ Collections, Streams, exceptions and concurrency.
 
 ## 1. Maven
 
--   [ ] Maven project structure and `pom.xml`
--   [ ] Dependencies and transitive dependencies
--   [ ] Dependency scopes
--   [ ] Maven lifecycle: validate, compile, test, package, verify,
+-   [x] Maven project structure and `pom.xml`
+-   [x] Dependencies and transitive dependencies
+-   [x] Dependency scopes
+-   [x] Maven lifecycle: validate, compile, test, package, verify,
     install, deploy
--   [ ] Maven plugins and goals
--   [ ] Dependency management and version management
--   [ ] Maven Wrapper (`mvnw`)
--   [ ] JAR vs WAR
--   [ ] Multi-module Maven project fundamentals
+-   [x] Maven plugins and goals
+-   [x] Dependency management and version management
+-   [x] Maven Wrapper (`mvnw`)
+-   [x] JAR vs WAR
+-   [x] Multi-module Maven project fundamentals
 
 **Depth:** Core --- understand the lifecycle and be able to troubleshoot
 dependency/build issues.
 
 ## 2. Spring Framework & Spring Boot
 
--   [ ] IoC and Dependency Injection
--   [ ] Beans and ApplicationContext
--   [ ] Bean lifecycle and scopes
--   [ ] `@Component`, `@Service`, `@Repository`, `@Controller`,
+-   [x] IoC and Dependency Injection
+-   [x] Beans and ApplicationContext
+-   [x] Bean lifecycle and scopes
+-   [x] `@Component`, `@Service`, `@Repository`, `@Controller`,
     `@RestController`
--   [ ] Constructor injection vs field injection
+-   [x] Constructor injection vs field injection
 -   [ ] Spring Boot auto-configuration and starters
 -   [ ] Embedded server (Tomcat)
 -   [ ] `application.properties` / `application.yml`
