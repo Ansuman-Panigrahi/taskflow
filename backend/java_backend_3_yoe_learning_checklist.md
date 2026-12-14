@@ -65,10 +65,10 @@ dependency/build issues.
 -   [x] `@Component`, `@Service`, `@Repository`, `@Controller`,
     `@RestController`
 -   [x] Constructor injection vs field injection
--   [ ] Spring Boot auto-configuration and starters
--   [ ] Embedded server (Tomcat)
--   [ ] `application.properties` / `application.yml`
--   [ ] Spring Profiles
+-   [x] Spring Boot auto-configuration and starters
+-   [x] Embedded server (Tomcat)
+-   [x] `application.properties` / `application.yml`
+-   [x] Spring Profiles
 -   [ ] `@ConfigurationProperties`
 -   [ ] Spring MVC architecture
 -   [ ] DispatcherServlet and request lifecycle
