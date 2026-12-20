@@ -1,26 +1,13 @@
-# Hands-On Learning TODO (Playground & TaskFlow)
+# Backend Learning Todo — Section 3: REST API Development (Playground)
 
-## Section 2: Spring Framework & Spring Boot (`playground/spring-basics-playground`)
-*(Keep this short & focused—just enough to see each concept run.)*
+Practice these in a separate playground Spring Boot project (`playground/rest-playground`):
 
-- [ ] **1. Project Setup, Starters & Auto-Config:**
-  - Create a minimal Spring Boot 3 app with `spring-boot-starter-web`.
-  - Run with `--debug` once and spot `WebMvcAutoConfiguration` (Positive) vs `DataSourceAutoConfiguration` (Negative).
-- [ ] **2. `application.yml`, Profiles & `@ConfigurationProperties`:**
-  - Set `server.port: 8081` in `application.yml` and `server.port: 8082` in `application-dev.yml`.
-  - Create `@ConfigurationProperties(prefix = "app.demo") record DemoProps(String name, int maxRetries) {}` + `@ConfigurationPropertiesScan`, and print it on startup via `CommandLineRunner`.
-  - Run with `--spring.profiles.active=dev` and verify port `8082` + `DemoProps` values.
-- [ ] **3. MVC, `DispatcherServlet`, Filter & Interceptor:**
-  - Add a tiny `@RestController` with `GET /ping` returning `"pong"`.
-  - Add a `OncePerRequestFilter` that logs `[Filter] URI` and a `HandlerInterceptor` (`preHandle`) that logs `[Interceptor] HandlerMethod` so you see Filter → Interceptor → Controller order.
-- [ ] **4. `@Async` & Custom `ThreadPoolTaskExecutor`:**
-  - Add `@EnableAsync` + a `ThreadPoolTaskExecutor` bean (prefix `async-`).
-  - Call an `@Async` method from `CommandLineRunner` and print `Thread.currentThread().getName()` in both caller and async method.
-  - Verify self-invocation (`this.asyncMethod()`) runs on `main` instead of `async-`.
-- [ ] **5. `@Scheduled`:**
-  - Add `@EnableScheduling` and a `@Scheduled(fixedDelay = 5000)` method that logs a counter + thread name.
-- [ ] **6. Spring Application Events:**
-  - Define `record DemoEvent(String message) {}`, publish via `ApplicationEventPublisher`, and listen with `@EventListener` (and `@Async @EventListener`).
-
-## TaskFlow Tasks (Upcoming)
-- [ ] **Filters (`OncePerRequestFilter`):** Implement JWT authentication filter in `auth-service` / `task-service`.
+- [ ] **Resource-oriented REST endpoints & `ResponseEntity`:** Build `/api/v1/tasks` with `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` returning proper status codes (`200`, `201`, `204`, `404`).
+- [ ] **DTOs & Entity separation:** Create `CreateTaskRequest` and `TaskResponse` Java `record`s; never expose `@Entity` directly in controller responses.
+- [ ] **Bean Validation (`@Valid`):** Add `spring-boot-starter-validation` and validate `title` (`@NotBlank`, `@Size`), `priority` (`@NotNull`), plus one custom validator annotation.
+- [ ] **Global Exception Handling (`@RestControllerAdvice`):** Handle `MethodArgumentNotValidException` (`400` with field error map) and custom `ResourceNotFoundException` (`404` with consistent error JSON).
+- [ ] **Pagination, Sorting & Filtering:** Add `GET /api/v1/tasks?status=ACTIVE&page=0&size=5&sort=createdAt,desc` using `Pageable` and `@RequestParam`.
+- [ ] **Idempotency Key:** Accept an `Idempotency-Key` header on `POST` and prevent duplicate creation on repeated requests.
+- [ ] **CORS:** Configure global `CorsConfigurationSource` allowing `http://localhost:4200`.
+- [ ] **File Upload & Download:** Add `POST /api/v1/files` (`MultipartFile`) and `GET /api/v1/files/{name}` (`ResponseEntity<Resource>`).
+- [ ] **HTTP Caching / ETag:** Return an `ETag` header on `GET /api/v1/tasks/{id}` and `304 Not Modified` when `If-None-Match` matches.

@@ -81,23 +81,23 @@ moves through Spring.
 
 ## 3. REST API Development
 
-- [ ] REST principles and resource-oriented API design
-- [ ] HTTP methods, status codes and headers
-- [ ] `@RequestBody`, `@PathVariable`, `@RequestParam`
-- [ ] `ResponseEntity`
-- [ ] Request DTOs and response DTOs
-- [ ] Entity vs DTO
-- [ ] Bean Validation: `@Valid` and custom validators
-- [ ] Global exception handling: `@RestControllerAdvice`
-- [ ] Custom exceptions and consistent error responses
-- [ ] Pagination and sorting (`Pageable`)
-- [ ] Filtering and searching
-- [ ] API versioning approaches
-- [ ] Idempotency and idempotency keys
-- [ ] CORS
-- [ ] File upload and download
-- [ ] Content negotiation
-- [ ] HTTP caching and ETags fundamentals
+- [x] REST principles and resource-oriented API design
+- [x] HTTP methods, status codes and headers
+- [x] `@RequestBody`, `@PathVariable`, `@RequestParam`
+- [x] `ResponseEntity`
+- [x] Request DTOs and response DTOs
+- [x] Entity vs DTO
+- [x] Bean Validation: `@Valid` and custom validators
+- [x] Global exception handling: `@RestControllerAdvice`
+- [x] Custom exceptions and consistent error responses
+- [x] Pagination and sorting (`Pageable`)
+- [x] Filtering and searching
+- [x] API versioning approaches
+- [x] Idempotency and idempotency keys
+- [x] CORS
+- [x] File upload and download
+- [x] Content negotiation
+- [x] HTTP caching and ETags fundamentals
 - [ ] API rate limiting concepts
 - [ ] Security headers and API security basics
 
