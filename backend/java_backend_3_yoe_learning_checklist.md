@@ -98,8 +98,8 @@ moves through Spring.
 - [x] File upload and download
 - [x] Content negotiation
 - [x] HTTP caching and ETags fundamentals
-- [ ] API rate limiting concepts
-- [ ] Security headers and API security basics
+- [x] API rate limiting concepts
+- [x] Security headers and API security basics
 
 **Depth:** Core --- build well-designed APIs and handle validation,
 errors and edge cases.
