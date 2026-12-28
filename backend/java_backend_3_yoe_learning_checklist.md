@@ -328,18 +328,6 @@ flow between services, including failure/retry handling.
 **Depth:** Fundamentals + CRUD. Do not spend time mastering advanced
 MongoDB administration.
 
-## 12. WebSockets & Real-Time Communication
-
-- [ ] WebSocket protocol and connection lifecycle
-- [ ] REST vs WebSocket vs Server-Sent Events (SSE)
-- [ ] Spring WebSocket
-- [ ] STOMP
-- [ ] SockJS: purpose and fallback concept
-- [ ] Message broker concepts
-- [ ] Broadcasting and private messaging
-- [ ] WebSocket authentication and authorization
-- [ ] Angular WebSocket integration and reconnect handling
-
 **Depth:** Practical --- build a small real-time notification or
 messaging feature.
 
